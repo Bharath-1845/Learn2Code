@@ -56,30 +56,27 @@ async def get_dashboard(
     mastered_count = mastered_res.scalar_one() or 0
     overall_pct = round((mastered_count / total_topics) * 100.0, 1)
 
+    # Fetch all curriculum topics to display complete skill progress
+    all_topics_stmt = select(Topic).order_by(Topic.order_index)
+    all_topics_res = await db.execute(all_topics_stmt)
+    all_topics = all_topics_res.scalars().all()
+
     # Skill scores
-    skills_stmt = select(UserSkillTopicScore, Topic.title).join(
-        Topic, UserSkillTopicScore.topic_id == Topic.id
-    ).where(UserSkillTopicScore.user_id == current_user.id)
+    skills_stmt = select(UserSkillTopicScore).where(UserSkillTopicScore.user_id == current_user.id)
     skills_res = await db.execute(skills_stmt)
-    skills_rows = skills_res.all()
+    skills_records = skills_res.scalars().all()
+    user_scores_map = {rec.topic_id: rec.skill_percentage for rec in skills_records}
 
     skills_list: List[SkillItem] = []
-    for score_rec, topic_title in skills_rows:
+    for top in all_topics:
+        pct = user_scores_map.get(top.id, 0.0)
         skills_list.append(
             SkillItem(
-                topic_id=score_rec.topic_id,
-                topic_title=topic_title,
-                percentage=score_rec.skill_percentage
+                topic_id=top.id,
+                topic_title=top.title,
+                percentage=pct
             )
         )
-
-    # If user has no skill records yet, populate default starting view from first few topics
-    if not skills_list:
-        first_topics = await db.execute(select(Topic).limit(4))
-        for ft in first_topics.scalars().all():
-            skills_list.append(
-                SkillItem(topic_id=ft.id, topic_title=ft.title, percentage=0.0)
-            )
 
     # Weak topics (< 70%)
     weak_topics = [s for s in skills_list if s.percentage < 70.0][:3]
@@ -88,7 +85,7 @@ async def get_dashboard(
     ach_stmt = select(Achievement, UserAchievement.earned_at).outerjoin(
         UserAchievement,
         and_(UserAchievement.achievement_id == Achievement.id, UserAchievement.user_id == current_user.id)
-    ).limit(6)
+    ).order_by(Achievement.order_index).limit(8)
     ach_res = await db.execute(ach_stmt)
     ach_rows = ach_res.all()
 

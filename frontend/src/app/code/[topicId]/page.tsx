@@ -7,7 +7,7 @@ import dynamic from 'next/dynamic';
 import { challengeApi, aiApi } from '@/lib/api';
 import { useAuth } from '@/context/AuthContext';
 import confetti from 'canvas-confetti';
-import { Play, Check, Lightbulb, Sparkles, AlertCircle, CheckCircle, ArrowRight, Terminal, Lock } from 'lucide-react';
+import { Play, Check, Lightbulb, Sparkles, AlertCircle, CheckCircle, ArrowRight, Terminal, Lock, RotateCcw } from 'lucide-react';
 
 // Dynamic import Monaco to avoid SSR issues
 const MonacoEditor = dynamic(() => import('@monaco-editor/react'), { ssr: false });
@@ -43,16 +43,30 @@ export default function CodeChallengePage() {
   const loadChallenge = async () => {
     setLoading(true);
     setLockError('');
+    setRunResult(null);
+    setSubmitResult(null);
+    setHintText(null);
+    setSelectedConceptAnswer(null);
     try {
       const c = await challengeApi.getChallenge(topicId);
       setChallenge(c);
-      setCode(c.starter_code || '# Write your Python code here\n');
+      const starter = c.starter_code || '# Write your Python code here\n';
+      setCode(starter);
     } catch (err: any) {
       console.error('Failed to load challenge:', err);
       setLockError(err.message || 'Coding challenge is locked. Complete the interactive game first!');
     } finally {
       setLoading(false);
     }
+  };
+
+  const handleResetToStarter = () => {
+    if (challenge?.starter_code) {
+      setCode(challenge.starter_code);
+    } else {
+      setCode('# Write your Python code here\n');
+    }
+    setRunResult(null);
   };
 
   const handleRun = async () => {
@@ -277,9 +291,28 @@ export default function CodeChallengePage() {
               justifyContent: 'space-between',
               borderBottom: '1px solid var(--border-subtle)'
             }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '0.85rem', fontWeight: 600 }}>
-                <Terminal size={16} color="var(--color-primary)" />
-                <span>solution.py (Python 3.10)</span>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '0.85rem', fontWeight: 600 }}>
+                  <Terminal size={16} color="var(--color-primary)" />
+                  <span>solution.py (Python 3.14)</span>
+                </div>
+                <button
+                  onClick={handleResetToStarter}
+                  title="Reset to challenge starter template"
+                  style={{
+                    background: 'transparent',
+                    border: 'none',
+                    color: 'var(--text-muted)',
+                    fontSize: '0.8rem',
+                    cursor: 'pointer',
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: '4px'
+                  }}
+                >
+                  <RotateCcw size={13} />
+                  <span>Reset Template</span>
+                </button>
               </div>
 
               <div style={{ display: 'flex', gap: '10px' }}>
@@ -308,6 +341,7 @@ export default function CodeChallengePage() {
             {/* Monaco Editor Component */}
             <div style={{ height: '360px' }}>
               <MonacoEditor
+                key={challenge?.id || topicId}
                 height="100%"
                 language="python"
                 theme="vs-dark"
