@@ -193,20 +193,31 @@ export default function CodeChallengePage() {
             <p style={{ color: 'var(--text-secondary)', fontSize: '0.9rem', lineHeight: 1.6, marginBottom: '14px' }}>
               {challenge.description}
             </p>
-            <div style={{
-              background: 'var(--bg-muted)',
-              borderLeft: '4px solid var(--color-primary)',
-              padding: '12px 16px',
-              borderRadius: 'var(--radius-sm)',
-              fontSize: '0.85rem',
-              color: 'var(--text-main)'
-            }}>
-              <strong>Requirement:</strong> {challenge.instructions}
+            <div
+              onContextMenu={(e) => e.preventDefault()}
+              onCopy={(e) => e.preventDefault()}
+              style={{
+                background: 'var(--bg-muted)',
+                borderLeft: '4px solid var(--color-primary)',
+                padding: '12px 16px',
+                borderRadius: 'var(--radius-sm)',
+                fontSize: '0.85rem',
+                color: 'var(--text-main)',
+                userSelect: 'none',
+                WebkitUserSelect: 'none'
+              }}
+            >
+              <strong>Requirement:</strong> <span>{challenge.instructions}</span>
             </div>
           </div>
 
           {/* Test Cases Overview */}
-          <div className="glass-panel" style={{ padding: '24px' }}>
+          <div
+            className="glass-panel"
+            style={{ padding: '24px' }}
+            onContextMenu={(e) => e.preventDefault()}
+            onCopy={(e) => e.preventDefault()}
+          >
             <h3 style={{ fontSize: '0.95rem', fontWeight: 700, marginBottom: '12px' }}>Test Cases</h3>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
               {challenge.test_cases?.map((tc: any, tcIdx: number) => (
@@ -217,13 +228,23 @@ export default function CodeChallengePage() {
                     padding: '10px 14px',
                     borderRadius: 'var(--radius-sm)',
                     fontSize: '0.85rem',
-                    fontFamily: 'var(--font-code)'
+                    fontFamily: 'var(--font-code)',
+                    userSelect: 'none',
+                    WebkitUserSelect: 'none',
+                    cursor: 'default'
                   }}
                 >
                   <div style={{ color: 'var(--text-muted)', fontSize: '0.75rem', marginBottom: '2px' }}>
                     Case {tcIdx + 1}
                   </div>
-                  <div>Expected: <span style={{ color: 'var(--color-accent-green)' }}>{tc.expected_output}</span></div>
+                  <div
+                    style={{
+                      userSelect: 'none',
+                      WebkitUserSelect: 'none'
+                    }}
+                  >
+                    Expected: <span style={{ color: 'var(--color-accent-green)', userSelect: 'none', WebkitUserSelect: 'none' }}>{tc.expected_output}</span>
+                  </div>
                 </div>
               ))}
             </div>

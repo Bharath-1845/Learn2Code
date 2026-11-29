@@ -85,7 +85,7 @@ async def get_dashboard(
     ach_stmt = select(Achievement, UserAchievement.earned_at).outerjoin(
         UserAchievement,
         and_(UserAchievement.achievement_id == Achievement.id, UserAchievement.user_id == current_user.id)
-    ).order_by(Achievement.order_index).limit(8)
+    ).order_by(Achievement.id).limit(8)
     ach_res = await db.execute(ach_stmt)
     ach_rows = ach_res.all()
 
