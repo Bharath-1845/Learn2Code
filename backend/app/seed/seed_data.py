@@ -351,26 +351,67 @@ age_num = int(age_str)  # Converts to integer 25
             "lesson": {
                 "id": "lesson-operators",
                 "title": "Unleashing Operators",
-                "content_markdown": """# Python Operators ⚡
+                "content_markdown": """# Python Operators Arena ⚡
 
-Operators are special symbols that carry out computation.
+Operators are the building blocks of every Python program. They take one or more values (**operands**) and compute a new result.
 
-### 1. Arithmetic Operators
-- `+` (Addition), `-` (Subtraction), `*` (Multiplication)
-- `/` (Division - returns float: `7 / 2 = 3.5`)
-- `//` (Floor Division: `7 // 2 = 3`)
-- `%` (Modulus / Remainder: `7 % 2 = 1`)
-- `**` (Exponentiation: `2 ** 3 = 8`)
+---
 
-### 2. Comparison Operators
-Compare values and return `True` or `False`:
-- `==` (equal), `!=` (not equal)
-- `<`, `>`, `<=`, `>=`
+### 1. Arithmetic Operators 🧮
+Used to perform standard mathematical calculations:
 
-### 3. Logical Operators
-- `and`: True if both operands are true
-- `or`: True if at least one operand is true
-- `not`: Inverts boolean value
+| Operator | Name | Example | Result | Key Note |
+|---|---|---|---|---|
+| `+` | **Addition** | `10 + 5` | `15` | Also joins strings: `"Py" + "thon"` |
+| `-` | **Subtraction** | `10 - 4` | `6` | Standard subtraction |
+| `*` | **Multiplication** | `6 * 7` | `42` | Also repeats strings: `"Go!" * 3` |
+| `/` | **True Division** | `7 / 2` | `3.5` | **Always** returns a `float` |
+| `//` | **Floor Division** | `7 // 2` | `3` | Discards decimal, rounds DOWN to nearest int |
+| `%` | **Modulus (Remainder)** | `7 % 2` | `1` | Remainder after division (great for even/odd checks!) |
+| `**` | **Exponentiation** | `2 ** 3` | `8` | 2 raised to power of 3 (`2 * 2 * 2`) |
+
+> 💡 **Pro Tip**: The modulus operator `%` is the programmer's secret weapon! `num % 2 == 0` is the classic way to test if a number is even.
+
+---
+
+### 2. Comparison Operators 🔍
+Comparison operators compare two values and **always** return a Boolean: `True` or `False`.
+
+| Operator | Meaning | Example | Evaluates To |
+|---|---|---|---|
+| `==` | Equal to | `5 == 5` | `True` |
+| `!=` | Not equal to | `5 != 3` | `True` |
+| `>` | Greater than | `10 > 20` | `False` |
+| `<` | Less than | `3 < 8` | `True` |
+| `>=` | Greater than or equal | `10 >= 10` | `True` |
+| `<=` | Less than or equal | `4 <= 2` | `False` |
+
+> ⚠️ **Watch Out!** Do not confuse `=` (assignment) with `==` (equality check).
+> - `x = 5` stores 5 into `x`.
+> - `x == 5` asks *"Is x equal to 5?"*
+
+---
+
+### 3. Logical Operators 🧠
+Used to combine conditional statements:
+
+- **`and`**: Returns `True` only if **both** sides are `True`.
+  ```python
+  age = 18
+  has_license = True
+  can_drive = (age >= 18) and has_license  # True
+  ```
+- **`or`**: Returns `True` if **at least one** side is `True`.
+  ```python
+  is_weekend = True
+  is_holiday = False
+  can_sleep_in = is_weekend or is_holiday  # True
+  ```
+- **`not`**: Inverts the boolean value (`not True` becomes `False`).
+  ```python
+  game_over = False
+  keep_playing = not game_over  # True
+  ```
 """
             },
             "practice": [
