@@ -1,4 +1,4 @@
-# 🐍 Learn2Code — Gamified Python Learning Platform
+![alt text](image.png)# 🐍 Learn2Code — Gamified Python Learning Platform
 
 [![GitHub Repo](https://img.shields.io/badge/GitHub-Learn2Code-blue?logo=github)](https://github.com/Bharath-1845/Learn2Code)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)

@@ -681,4 +681,30 @@ input:-webkit-autofill:active {
   line-height: 1.5;
 }
 
+/* Archipelago World Map Animations */
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes mapBobbing {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+[id^="island-world-"]:hover {
+  filter: drop-shadow(0 6px 16px rgba(0, 0, 0, 0.35));
+}
+
+
 
